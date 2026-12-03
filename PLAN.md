@@ -1,16 +1,16 @@
-# Android TV Streaming App (vidfast.pro) — Implementation Plan
+# Android TV Streaming App (vidfast.vc) — Implementation Plan
 
 ## Problem & Goal
-Build a native **Android TV** app to stream movies and shows from **vidfast.pro**.
+Build a native **Android TV** app to stream movies and shows from **vidfast.vc**.
 vidfast serves content keyed by IMDB/TMDB IDs:
-- Movie: `https://vidfast.pro/movie/{id}` (also embed form `https://vidfast.pro/embed/movie?tmdb={id}`)
-- TV:    `https://vidfast.pro/tv/{id}/{season}/{episode}`
+- Movie: `https://vidfast.vc/movie/{id}` (also embed form `https://vidfast.vc/embed/movie?tmdb={id}`)
+- TV:    `https://vidfast.vc/tv/{id}/{season}/{episode}`
 
 The app must let the user discover content (title search + browse), open a details
 screen, and play with a remote-friendly experience on the TV.
 
 ## Stream Extraction Feasibility (investigated)
-Probed `https://vidfast.pro/movie/tt1645170` and its JS bundles:
+Probed `https://vidfast.vc/movie/tt1645170` and its JS bundles:
 - Site is **Next.js behind Cloudflare**; page HTML contains **no stream URLs**.
 - Stream URLs are resolved in **heavily obfuscated JS** (obfuscator.io-style identifiers)
   using client-side **`decrypt` / `atob`** on an **encrypted playlist** fetched from a
@@ -22,7 +22,7 @@ It requires replicating their obfuscated, frequently-changing decryption and byp
 Cloudflare — fragile and high-maintenance. Therefore the strategy is **WebView-primary**.
 
 ## WebView Validation (tested via headless+headful Chromium = Android System WebView engine)
-Loaded `https://vidfast.pro/movie/tt1645170` in Chrome (same Chromium engine as Android
+Loaded `https://vidfast.vc/movie/tt1645170` in Chrome (same Chromium engine as Android
 WebView), Android & desktop UAs, with autoplay enabled and anti-automation evasion:
 - ✅ The vidfast **player UI mounts correctly** in the WebView engine (backdrop + spinner).
 - ✅ It reaches the source-resolution stage and contacts obfuscated resolver/ad domains:
@@ -44,7 +44,7 @@ To make the WebView feel like a native TV player, the `WebViewPlayerScreen` will
   fullscreen via `WebChromeClient.onShowCustomView`, `loadWithOverviewMode`.
 - **Ad/popup hardening (critical for smoothness):**
   - Block new windows: `setSupportMultipleWindows(false)` + `onCreateWindow → return false`.
-  - `shouldOverrideUrlLoading`: keep navigations on `vidfast.pro`; **cancel** redirects to
+  - `shouldOverrideUrlLoading`: keep navigations on `vidfast.vc`; **cancel** redirects to
     ad/resolver popup hosts (e.g. `*.cfd`, `*.cyou`, unknown 3rd-party top-level navigations).
   - `shouldInterceptRequest`: block a denylist of ad/track hosts so they never load.
   - Disable target=_blank / `window.open` via injected JS shim.

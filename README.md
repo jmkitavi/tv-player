@@ -1,7 +1,7 @@
 # TvPlayer
 
-An Android TV app to stream movies and shows from [vidfast.pro](https://vidfast.pro/),
-searchable by IMDB/TMDB ID (e.g. `https://vidfast.pro/movie/tt1645170`).
+An Android TV app to stream movies and shows from [vidfast.vc](https://vidfast.vc/),
+searchable by IMDB/TMDB ID (e.g. `https://vidfast.vc/movie/tt1645170`).
 
 > **Status: Phase 0 — WebView validation spike.**
 > The current build is a minimal, sideloadable APK whose only job is to confirm
@@ -32,7 +32,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 # Launch with the default title (tt1645170) or override the URL:
 adb shell am start -n pro.tvplayer.app/.SpikeWebViewActivity \
-  -e url "https://vidfast.pro/movie/tt1645170"
+  -e url "https://vidfast.vc/movie/tt1645170"
 ```
 
 ## Roadmap
